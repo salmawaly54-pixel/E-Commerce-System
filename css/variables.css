@@ -1,0 +1,207 @@
+:root {
+  color-scheme: light;
+
+  --color-background: #F7F7F7;
+  --color-surface-subtle: rgba(120, 120, 120, 0.09);
+  --color-surface-card: rgba(29, 29, 29, 0.03);
+  --color-surface-cta: rgba(29, 29, 29, 0.10);
+  --color-surface-footer: #FFFFFF;
+  --color-surface-footer-bar: #23262D;
+
+  --color-text-primary: #1D1D1D;
+  --color-text-service: var(--color-text-primary); /* Light-theme value not separately verified in the supplied Figma frame. */
+  --color-text-body: #1D1D1D;
+  --color-text-secondary: #1D1D1D;
+  --color-text-muted: rgba(29, 29, 29, 0.56);
+  --color-text-location: #9E9D9D;
+  --color-text-footer: #393C42;
+  --color-text-footer-bar: #CFCFCF;
+  --color-text-on-image: #FFFFFF;
+
+  --color-accent: #FFA600; /* Text labels / accent text */
+  --color-accent-icon: #FEA500; /* Figma-exported gold icon/vector fills */
+  --color-accent-soft: #FFC964;
+  --color-on-accent: #1D1D1D;
+
+  --color-line: #1D1D1D;
+  --color-line-on-image: rgba(255, 255, 255, 0.14);
+  --color-overlay-image: rgba(0, 0, 0, 0.58);
+  --color-focus: #FFA600;
+  --color-danger: #C62828;
+
+  --font-heading: "Roslindale", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-label: "Raleway", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-nav: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --font-logo: "Playfair Display SC", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-badge: "Old Standard TT", Georgia, "Times New Roman", serif;
+
+  --font-size-h1: 42px;
+  --font-size-h2: 28px;
+  --font-size-h3: 26px;
+  --font-size-h4: 20px;
+  --font-size-h5: 16px;
+  --font-size-subtitle: 21px;
+  --font-size-body: 16px;
+  --font-size-body-sm: 13px;
+  --font-size-caption: 10px;
+  --font-size-label: 17px;
+  --font-size-button: 15px;
+  --font-size-nav: 22px;
+  --font-size-logo: 40px;
+  --font-size-logo-mobile: 28px;
+  --font-size-badge: 12px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-body: 1.9625;
+  --line-height-h1: 1.25;
+  --line-height-h2: 42px;
+  --line-height-h3: 31.4px;
+  --line-height-h4: 31.4px;
+  --line-height-h5: 31.4px;
+  --line-height-hero-title: 30px;
+  --line-height-hero-subtitle: 38.5px;
+  --line-height-label: 31.4px;
+  --line-height-body-sm: 22px;
+  --line-height-caption: 19px;
+  --line-height-button: 26px;
+  --line-height-navbar-button: 25.408px;
+  --line-height-nav: 25.408px;
+  --line-height-input: 1.5;
+
+  --letter-spacing-nav: -0.4419px;
+  --letter-spacing-title: -0.55px;
+  --letter-spacing-hero: 1px;
+  --letter-spacing-label: 3px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-13: 52px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  --container-width: 1280px;
+  --container-padding-inline: clamp(16px, 6.25vw, 80px);
+
+  --radius-none: 0;
+  --radius-md: 10px;
+  --radius-circle: 50%;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 8px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 24px rgba(0, 0, 0, 0.12);
+
+  --border-width: 1px;
+  --border-line: var(--border-width) solid var(--color-line);
+
+  --opacity-disabled: 0.5;
+  --focus-outline-width: 2px;
+  --focus-outline-offset: 3px;
+  --focus-outline-offset-navbar: 4px;
+  --textarea-min-height: 120px;
+  --input-focus-ring-width: 1px;
+  --visually-hidden-size: 1px;
+  --visually-hidden-offset: -1px;
+  --transition-fast: 150ms ease;
+  --transition-theme: 300ms ease;
+  --z-navbar: 100;
+
+  --button-padding-block: 8px;
+  --button-padding-inline: 16px;
+  --button-radius: var(--radius-none);
+
+  --button-primary-background: #1D1D1D;
+  --button-primary-background-hover: #393C42;
+  --button-primary-background-active: #000000;
+  --button-primary-text: #FFFFFF;
+
+  --button-light-background: #FFFFFF;
+  --button-light-background-hover: #ECECEC;
+  --button-light-background-active: #CFCFCF;
+  --button-light-text: #23262D;
+
+  --button-secondary-background: transparent;
+  --button-secondary-background-hover: var(--color-surface-subtle);
+  --button-secondary-background-active: var(--color-surface-cta);
+  --button-secondary-text: var(--color-text-primary);
+  --button-secondary-border: var(--color-line);
+
+  --input-background: #FFFFFF;
+  --input-background-disabled: rgba(120, 120, 120, 0.09);
+  --input-text: var(--color-text-primary);
+  --input-placeholder: var(--color-text-muted);
+  --input-border: rgba(29, 29, 29, 0.24);
+  --input-border-hover: rgba(29, 29, 29, 0.56);
+  --input-border-focus: var(--color-accent);
+  --input-border-error: var(--color-danger);
+  --input-padding-block: 12px;
+  --input-padding-inline: 16px;
+  --input-radius: var(--radius-none);
+
+  --navbar-height: 134px;
+  --navbar-gutter: 59px;
+  --navbar-logo-top: 45px;
+  --navbar-links-left: 295px;
+  --navbar-links-top: 58px;
+  --navbar-link-gap: 52.064px;
+  --navbar-cta-top: 54px;
+  --navbar-cta-width: 99px;
+  --navbar-cta-height: 42px;
+  --navbar-divider-color: var(--color-line-on-image);
+  --navbar-menu-background: #23262D;
+  --navbar-mobile-height: 80px;
+  --navbar-mobile-gutter: 24px;
+  --navbar-app-height: 88px;
+
+  /* Navbar interaction geometry: project-designed values, not Landing Figma measurements. */
+  --navbar-toggle-size: 44px;
+  --navbar-toggle-gap: 5px;
+  --navbar-toggle-bar-width: 24px;
+  --navbar-toggle-bar-height: 2px;
+  --navbar-toggle-open-offset: 7px;
+  --navbar-cart-size: 44px;
+  --navbar-cart-icon-size: 26px;
+  --navbar-cart-icon-stroke-width: 1.6;
+  --navbar-cart-badge-size: 20px;
+  --navbar-cart-badge-offset: 2px;
+  --navbar-cart-badge-padding-inline: 5px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: #23262D;
+  --color-surface-subtle: rgba(255, 255, 255, 0.09);
+  --color-surface-card: rgba(255, 255, 255, 0.24);
+  --color-surface-cta: rgba(255, 255, 255, 0.10);
+
+  --color-text-primary: #FFFFFF;
+  --color-text-service: #ECECEC; /* Directly visible in Dark Theme service headings/descriptions. */
+  --color-text-body: #F5F5F5;
+  --color-text-secondary: #B6B6B6;
+  --color-text-muted: rgba(255, 255, 255, 0.56);
+  --color-text-location: #FFFFFF;
+
+  --color-line: #FFFFFF;
+  --color-danger: #FF8A80;
+
+  --button-primary-background: #FFFFFF;
+  --button-primary-background-hover: #ECECEC;
+  --button-primary-background-active: #CFCFCF;
+  --button-primary-text: #000000;
+
+  --input-background: rgba(255, 255, 255, 0.09);
+  --input-background-disabled: rgba(255, 255, 255, 0.04);
+  --input-border: rgba(255, 255, 255, 0.24);
+  --input-border-hover: rgba(255, 255, 255, 0.56);
+}
