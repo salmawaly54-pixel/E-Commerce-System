@@ -175,6 +175,16 @@
   --navbar-cart-badge-size: 20px;
   --navbar-cart-badge-offset: 2px;
   --navbar-cart-badge-padding-inline: 5px;
+
+  --hero-height: 785px;
+  --hero-title-top: 337px;
+  --hero-title-left: 119px;
+  --hero-title-width: 1042px;
+  --hero-subtitle-top: 398px;
+  --hero-subtitle-left: 159px;
+  --hero-subtitle-width: 961px;
+  --hero-scroll-btn-top: 728px;
+  --hero-scroll-btn-left: 629px;
 }
 
 [data-theme="dark"] {
