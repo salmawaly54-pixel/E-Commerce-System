@@ -1,0 +1,48 @@
+(function(){
+  function img(label,hue){return "data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="hsl('+hue+',30%,60%)"/><text x="300" y="310" font-size="36" text-anchor="middle" fill="#fff" font-family="sans-serif">'+label+'</text></svg>')}
+  var MOCK={id:1,name:"Aero 14 Laptop",category:"laptops",brand:"Aero",price:1199,oldPrice:1399,rating:4.7,stock:5,
+    images:[img("Front",210),img("Side",260),img("Back",30)],
+    description:"A light 14-inch laptop with all-day battery life.",
+    specs:{Screen:"14-inch IPS",Memory:"16 GB",Storage:"512 GB SSD",Battery:"Up to 12 h",Warranty:"2 years"},
+    reviews:[{n:"Mona A.",r:5,t:"Fast and quiet."},{n:"Omar K.",r:4,t:"Great screen."}]};
+
+  var root=document.getElementById("pd");
+  var id=new URLSearchParams(location.search).get("id");
+  function getProduct(id){return (id===null||id==MOCK.id)?MOCK:null} /* no id shows the mock for testing */
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function stars(r){var n=Math.round(r);return "★".repeat(n)+"☆".repeat(5-n)}
+
+  function render(p){
+    if(!p){root.innerHTML='<p class="pd__state">Product not found. <a href="products.html">Back to shop</a></p>';return}
+    var out=p.stock<=0, qty=1;
+    root.innerHTML=
+      '<div><img class="pd__main" id="main" src="'+p.images[0]+'" alt="'+esc(p.name)+'"><div class="pd__thumbs">'+
+      p.images.map(function(s,i){return '<button class="pd__thumb" data-i="'+i+'" aria-label="Image '+(i+1)+'"'+(i===0?' aria-current="true"':'')+'><img src="'+s+'" alt=""></button>'}).join("")+'</div></div>'+
+      '<div><h1 class="pd__title">'+esc(p.name)+'</h1><div class="pd__rating" aria-label="Rated '+p.rating+' of 5">'+stars(p.rating)+' '+p.rating+'</div>'+
+      '<div class="pd__price">$'+p.price+(p.oldPrice?'<span class="pd__old">$'+p.oldPrice+'</span>':'')+'</div>'+
+      '<div class="pd__stock'+(out?' pd__stock--out':'')+'">'+(out?'Out of stock':'In stock ('+p.stock+' left)')+'</div>'+
+      '<div class="pd__buy"><div class="pd__qty"><button id="mn" aria-label="Decrease quantity">−</button><output id="qv" aria-live="polite">1</output><button id="pl" aria-label="Increase quantity">+</button></div>'+
+      '<button class="pd__add" id="add"'+(out?' disabled':'')+'>Add to Cart</button></div>'+
+      '<div class="pd__tabs" role="tablist">'+["Specs","Description","Reviews"].map(function(t,i){return '<button class="pd__tab" role="tab" id="t'+i+'" aria-controls="panel" aria-selected="'+(i===0)+'" data-t="'+i+'">'+t+'</button>'}).join("")+'</div>'+
+      '<div class="pd__panel" id="panel" role="tabpanel"></div></div>';
+
+    var panel=document.getElementById("panel");
+    var tabs=[
+      function(){return Object.keys(p.specs).map(function(k){return '<div class="pd__spec"><span>'+esc(k)+'</span><span>'+esc(p.specs[k])+'</span></div>'}).join("")},
+      function(){return '<p>'+esc(p.description)+'</p>'},
+      function(){return p.reviews.map(function(r){return '<p><b>'+esc(r.n)+'</b> <span class="pd__rating">'+stars(r.r)+'</span><br>'+esc(r.t)+'</p>'}).join("")||'<p>No reviews yet.</p>'}];
+    function showTab(i){root.querySelectorAll(".pd__tab").forEach(function(b,j){b.setAttribute("aria-selected",String(i===j))});panel.setAttribute("aria-labelledby","t"+i);panel.innerHTML=tabs[i]()}
+    showTab(0);
+    root.querySelector(".pd__tabs").onclick=function(e){if(e.target.dataset.t)showTab(+e.target.dataset.t)};
+    root.querySelector(".pd__thumbs").onclick=function(e){var b=e.target.closest(".pd__thumb");if(!b)return;document.getElementById("main").src=p.images[b.dataset.i];root.querySelectorAll(".pd__thumb").forEach(function(x){x.removeAttribute("aria-current")});b.setAttribute("aria-current","true")};
+    var qv=document.getElementById("qv");
+    document.getElementById("pl").onclick=function(){if(qty<Math.max(p.stock,1))qv.textContent=++qty};
+    document.getElementById("mn").onclick=function(){if(qty>1)qv.textContent=--qty};
+    document.getElementById("add").onclick=function(){
+      if(window.Cart&&Cart.add)Cart.add(p.id,qty);
+      var t=document.createElement("div");t.className="pd__toast";t.setAttribute("role","status");t.textContent=qty+" × "+p.name+" added to cart";document.body.appendChild(t);setTimeout(function(){t.remove()},2000);
+    };
+    document.title=p.name;
+  }
+  render(getProduct(id));
+})();
