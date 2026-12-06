@@ -1,0 +1,23 @@
+# Section: Gallery
+
+- **Owner:** M3
+- **Frame y-range (approx. from plan):** ~1260px - ~1635px
+- **Theme:** Light + Dark
+- **Vertical & horizontal spacing (on 1280px frame):**
+  - Spacing above gallery (from Figma measurement): 211.3px below badge (verify exact vertical offset with M2 during assembly to keep 4888px total height)
+  - Left padding: 75px
+  - Right padding: 75px
+  - Gap between cards: 38px
+- **Images (size + files):**
+  - Each card image size: `254 × 373` px (cropped without stretching)
+  - `assets/img/gallery/smartphones.jpg` (`254 × 373`)
+  - `assets/img/gallery/laptops.jpg` (`254 × 373`)
+  - `assets/img/gallery/audio.jpg` (`254 × 373`)
+  - `assets/img/gallery/gaming.jpg` (`254 × 373`)
+- **Typography & Colors tokens:**
+  - Caption over each image uses `--color-text-on-image`, `--font-heading`, and shared tokens from `css/variables.css`.
+- **Text we replaced (Hotel -> Electronics):**
+  - `Balcony` -> `Smartphones`
+  - `Pool` -> `Laptops`
+  - `Garden` -> `Audio`
+  - `Lounge` -> `Gaming` 
