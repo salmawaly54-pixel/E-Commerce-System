@@ -1,15 +1,21 @@
-/* FAQ (M5). M1 tokens only. TODO: replace sizes with Figma values from specs/faq.md. */
-.faq{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);align-items:start;max-width:var(--container-width);margin:0 auto;padding:var(--space-10) var(--container-padding-inline);background:var(--color-background);color:var(--color-text-primary);font-family:var(--font-body)}
+.faq{
+  --faq-q-size:15px;      /* Figma: question Manrope Medium 15 / 31.4 */
+  --faq-q-line:31.4px;
+  --faq-row-h:52px;       /* Figma: row height 52, pitch 72 => gap 20 */
+  display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);align-items:start;
+  max-width:var(--container-width);margin:0 auto;
+  padding:var(--space-10) var(--container-padding-inline);
+  background:var(--color-background);color:var(--color-text-primary);font-family:var(--font-body)}
 .faq__media{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius-none)}
 .faq__label{display:block;color:var(--color-accent);font-family:var(--font-label);font-size:var(--font-size-label);line-height:var(--line-height-label);letter-spacing:var(--letter-spacing-label);text-transform:uppercase}
-.faq__title{font-family:var(--font-heading);font-size:var(--font-size-h2);line-height:var(--line-height-h2);letter-spacing:var(--letter-spacing-title);font-weight:var(--font-weight-semibold);margin:var(--space-2) 0 var(--space-6)}
-.faq__list{display:flex;flex-direction:column;gap:var(--space-4)}
-.faq__item{background:var(--color-surface-card)}
-.faq__question{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);width:100%;padding:var(--space-5) var(--space-6);cursor:pointer;font-weight:var(--font-weight-semibold);font-size:var(--font-size-body);line-height:var(--line-height-body)}
+.faq__title{font-family:var(--font-heading);font-size:var(--font-size-h2);line-height:var(--line-height-h2);letter-spacing:var(--letter-spacing-title);font-weight:var(--font-weight-bold);margin:var(--space-2) 0 var(--space-6)}
+.faq__list{display:flex;flex-direction:column;gap:var(--space-5)}
+.faq__item{background:var(--color-surface-subtle);border-radius:var(--radius-none)}
+.faq__question{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);width:100%;min-height:var(--faq-row-h);padding:0 var(--space-6);cursor:pointer;font-weight:var(--font-weight-medium);font-size:var(--faq-q-size);line-height:var(--faq-q-line)}
 .faq__question:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 .faq__arrow{width:20px;height:20px;flex:none;transition:transform .2s}
 .faq__item--open .faq__arrow{transform:rotate(180deg)}
-.faq__answer{padding:0 var(--space-6) var(--space-5);color:var(--color-text-muted);font-size:var(--font-size-body-sm);line-height:var(--line-height-body-sm)}
+.faq__answer{padding:0 var(--space-6) var(--space-5);color:var(--color-text-secondary);font-size:var(--font-size-body-sm);line-height:var(--line-height-body-sm)}
 .faq__answer[hidden]{display:none}
 @media(max-width:860px){.faq{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.faq__arrow{transition:none}}
