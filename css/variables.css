@@ -12,7 +12,7 @@
   --color-text-service: var(--color-text-primary); /* Light-theme value not separately verified in the supplied Figma frame. */
   --color-text-body: #1D1D1D;
   --color-text-secondary: #1D1D1D;
-  --color-text-muted: rgba(29, 29, 29, 0.56);
+  --color-text-muted: rgba(29, 29, 29, 0.56);  
   --color-text-location: #9E9D9D;
   --color-text-footer: #393C42;
   --color-text-footer-bar: #CFCFCF;
@@ -32,6 +32,7 @@
   --font-heading: "Roslindale", "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-label: "Raleway", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-label: 'Raleway', sans-serif;
   --font-nav: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
   --font-logo: "Playfair Display SC", "Playfair Display", Georgia, "Times New Roman", serif;
   --font-badge: "Old Standard TT", Georgia, "Times New Roman", serif;

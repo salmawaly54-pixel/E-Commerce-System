@@ -1,0 +1,273 @@
+.testimonials {
+  --testimonials-gap: 36px;
+  --testimonials-per-view: 2;
+  --testimonials-card-w: 542px;
+  --testimonials-card-h: 229px;
+  --testimonials-avatar: 74.22px;
+
+  background: var(--color-background);
+  padding: var(--space-16) 0;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+}
+
+.testimonials__inner {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--space-20);
+  box-sizing: border-box;
+}
+
+.testimonials__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 17px;
+  margin-bottom: var(--space-6);
+}
+
+.testimonials__eyebrow {
+  display: block;
+  font-family: var(--font-label);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-label);
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-accent);
+  margin-bottom: var(--space-1);
+}
+
+.testimonials__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-h2);
+  letter-spacing: var(--letter-spacing-title);
+  color: var(--color-text-primary);
+}
+
+.testimonials__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.testimonials__arrow {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-circle);
+  background: var(--button-primary-background);
+  color: var(--button-primary-text);
+  cursor: pointer;
+  transition: background var(--transition-fast), opacity var(--transition-fast);
+  opacity: 1;
+}
+
+.testimonials__arrow svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.testimonials__arrow:hover:not(:disabled) {
+  background: var(--button-primary-background-hover);
+}
+
+.testimonials__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.testimonials__arrow:focus-visible,
+.testimonials__dot:focus-visible {
+  outline: var(--focus-outline-width) solid var(--color-focus);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.testimonials__viewport {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.testimonials__viewport.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.testimonials__track {
+  display: flex;
+  gap: var(--testimonials-gap);
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+.testimonials__track.is-dragging {
+  transition: none;
+}
+
+.testimonials__card {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-5);
+  flex: 0 0 calc(
+    (100% - var(--testimonials-gap) * (var(--testimonials-per-view) - 1))
+    / var(--testimonials-per-view)
+  );
+  min-height: var(--testimonials-card-h);
+  box-sizing: border-box;
+  padding: var(--space-8);
+  background: var(--color-surface-card);
+  border-radius: var(--radius-none);
+}
+
+.testimonials__avatar {
+  width: var(--testimonials-avatar);
+  height: var(--testimonials-avatar);
+  border-radius: var(--radius-circle);
+  border: 1.86px solid var(--avatar-border-color, var(--color-text-primary));
+  box-sizing: border-box;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.testimonials__content {
+  flex: 1;
+  min-width: 0;
+  padding-right: var(--space-10);
+}
+
+.testimonials__name {
+  margin: 0;
+  font-family: 'Manrope', var(--font-heading), system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 24.83px;
+  line-height: 27.83px;
+  letter-spacing: 0;
+  color: var(--color-text-primary);
+}
+
+.testimonials__date {
+  display: block;
+  margin-top: 2px;
+  font-family: 'Raleway', var(--font-body), system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+  color: var(--color-text-primary);
+}
+
+.testimonials__rating-meta {
+  font-family: 'Raleway', var(--font-body), system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-size: var(--font-size-caption);
+  color: var(--color-text-primary);
+}
+
+.testimonials__rating-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+
+}
+
+.testimonials__stars {
+  display: flex;
+}
+
+.testimonials__star {
+  width: 15.4px;
+  height: 15.4px;
+  fill: var(--input-border);
+}
+
+.testimonials__star--on {
+  fill: var(--color-accent-icon);
+}
+
+.testimonials__text {
+  margin: var(--space-4) 0 0;
+  max-width: 384.09px;
+  font-family: 'Raleway', var(--font-body), system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 14.41px;
+  line-height: 30px;
+  letter-spacing: 0;
+  color: var(--color-text-primary); 
+}
+
+.testimonials__badge {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-circle);
+  background: var(--button-primary-background);
+  display: grid;
+  place-items: center;
+
+}
+
+.testimonials__badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+.testimonials__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+}
+
+.testimonials__dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--input-border);
+  cursor: pointer;
+  transition: width var(--transition-fast), background var(--transition-fast);
+}
+
+.testimonials__dot--active {
+  width: 37px;
+  background: var(--button-primary-background);
+}
+
+@media (max-width: 1024px) {
+  .testimonials__inner {
+    padding: 0 var(--space-8);
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonials {
+    padding: var(--space-12) 0;
+  }
+  .testimonials__inner {
+    padding: 0 var(--space-4);
+  }
+  .testimonials__card {
+    padding: var(--space-6);
+  }
+  .testimonials__content {
+    padding-right: 0;
+  }
+  .testimonials__badge {
+    top: var(--space-6);
+    right: var(--space-6);
+  }
+}
+
