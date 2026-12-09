@@ -1,0 +1,29 @@
+.areas__stage { position: relative; }
+
+.location-bar {
+  position: absolute;
+  left: var(--location-label-left);
+  top: var(--location-label-top);
+  width: var(--location-label-width);
+  height: var(--location-label-height);
+  margin: 0;
+  padding: 0;
+}
+
+.location-bar__label {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--location-label-font-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--location-label-line-height);
+  letter-spacing: var(--location-label-letter-spacing);
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 768px) {
+  .location-bar {
+    left: var(--location-label-left-mobile);
+    top: var(--location-label-top-mobile);
+  }
+}

@@ -186,6 +186,15 @@
   --hero-subtitle-width: 961px;
   --hero-scroll-btn-top: 728px;
   --hero-scroll-btn-left: 629px;
+  --location-label-left: 126px;
+  --location-label-top: 447px;
+  --location-label-width: 159px;
+  --location-label-height: 63px;
+  --location-label-font-size: var(--font-size-h3);
+  --location-label-line-height: 31.37px;
+  --location-label-letter-spacing: 0px;
+  --location-label-left-mobile: 24px;
+  --location-label-top-mobile: 345px;
 }
 
 [data-theme="dark"] {
