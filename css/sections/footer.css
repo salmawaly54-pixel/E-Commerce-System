@@ -1,76 +1,103 @@
-/* footer.css (M7) - colors/fonts/spacing come from css/variables.css (M1).
-   Footer colors are identical in Light and Dark (see specs/tokens.md), so no theme override here.
-   Sizes marked TODO are still to be confirmed from Figma Dev Mode and recorded in specs/footer.md. */
+/* footer.css (M7) - colors/fonts come from css/variables.css (M1).
+   Footer colors are identical in Light and Dark (specs/tokens.md).
+   ALL numbers below come from the Figma Properties panel (Dark Theme > Group 51, 1280 x 276 at Top 4612),
+   converted to footer-relative values (Figma Top - 4612). See specs/footer.md.
+   Everything here is confirmed from Figma. */
 .footer {
   --footer-top-height: 189px;
-  /* TODO verify (Figma Group 51/52) */
-  --footer-bar-height: 78px;
-  /* TODO verify */
+  /* Rectangle 30 (bar) starts at Top 4801 = 4612 + 189 */
+  --footer-bar-height: 87px;
+  /* Rectangle 30: 1280 x 87, #23262D */
+  --footer-pad-left: 70px;
+  /* LOGO and copyright Left = 70 */
+  --footer-row-height: 46px;
+  /* text rows at 38 / 84 / 130 (Top 4650 / 4696 / 4742), 22px tall */
+  --footer-rows-top: 26px;
+  /* row center 49 = 26 + 23 */
+  --footer-text-size: 16px;
+  /* Manrope 400, line-height 100%, #393C42 */
   --footer-copy-size: 20px;
-  /* from specs/tokens.md: copyright Manrope 20 */
-  --footer-social-size: 36px;
-  /* TODO verify */
+  /* Manrope 400, #CFCFCF */
+  --footer-bullet-gap: 15px;
+  /* bullet right edge (x+4) to text: 306 -> 321 */
+  --footer-contact-gap: 7px;
+  /* 16px icon box (670-686) to text at 693 */
+  --footer-social-size: 40.78px;
+  /* Group 48 height; width 137.39 = 3 circles + 2 gaps */
+  --footer-social-gap: 7.525px;
+  /* (137.39 - 3 x 40.78) / 2 */
+  --footer-bar-pad-right: 60px;
+  /* Group 48: Left 1082.61 + 137.39 = 1220 -> 1280 - 1220 */
+  --footer-social-icon: #000000;
+  /* Figma vector color: ask M1 for a token */
   width: 100%;
   max-width: var(--container-width);
   margin: 0 auto;
   font-family: var(--font-body);
 }
 
-.footer__inner {
-  height: 100%;
-  margin: 0 auto;
-  padding: 0 var(--container-padding-inline);
-  display: flex;
-  align-items: center;
-}
-
+/* ---------- top (white) ---------- */
 .footer__top {
   height: var(--footer-top-height);
   background: var(--color-surface-footer);
   color: var(--color-text-footer);
 }
 
-.footer__top .footer__inner {
-  align-items: flex-start;
-  justify-content: space-between;
-  padding-top: var(--space-10);
-}
-
-.footer__bar {
-  height: var(--footer-bar-height);
-  background: var(--color-surface-footer-bar);
-  color: var(--color-text-footer-bar);
-}
-
-.footer__bar .footer__inner {
-  justify-content: space-between;
+.footer__grid {
+  height: 100%;
+  padding: 0 0 0 var(--footer-pad-left);
+  display: grid;
+  /* columns start at x = 70 (logo) | 302 | 465 | 670 (contact icons) | 987 (emails) - all from Figma */
+  grid-template-columns: 232px 163px 205px 317px 1fr;
+  align-items: start;
 }
 
 .footer__logo {
+  align-self: center;
   font-family: var(--font-logo);
-  font-size: var(--font-size-h3);
+  font-size: var(--font-size-logo);
+  /* 40px, Playfair Display SC */
+  line-height: 1;
   color: inherit;
   text-decoration: none;
 }
 
-.footer__heading {
-  font-family: var(--font-body);
-  color: inherit;
-  font-size: var(--font-size-h5);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-h5);
-  margin: 0 0 var(--space-2);
-}
-
-.footer__col ul {
+.footer__col {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: var(--footer-rows-top) 0 0;
 }
 
-.footer__col li {
-  font-size: var(--font-size-body);
+.footer__item {
+  height: var(--footer-row-height);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--footer-contact-gap);
+  font-size: var(--footer-text-size);
+  white-space: nowrap;
   line-height: var(--line-height-body-sm);
+}
+
+.footer__item--bullet {
+  gap: var(--footer-bullet-gap);
+}
+
+.footer__item--bullet::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  /* Figma bullets are 4 x 4 squares */
+}
+
+.footer__heading {
+  padding-left: 3px;
+  /* heading Left 673 vs icons 670 */
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-body);
+  color: inherit;
 }
 
 .footer__col a {
@@ -89,27 +116,50 @@
   outline-offset: var(--focus-outline-offset);
 }
 
-.footer__contact li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.footer__contact svg {
+.footer__icon {
   width: 16px;
   height: 16px;
   flex: none;
-  color: var(--color-accent-icon);
+  display: grid;
+  place-items: center;
+}
+
+.footer__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.footer__icon--pin svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* pin frame is 12 x 12 */
+
+/* ---------- bottom bar (dark) ---------- */
+.footer__bar {
+  height: var(--footer-bar-height);
+  background: var(--color-surface-footer-bar);
+  color: var(--color-text-footer-bar);
+}
+
+.footer__bar-inner {
+  height: 100%;
+  padding: 0 var(--footer-bar-pad-right) 0 var(--footer-pad-left);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .footer__copy {
   margin: 0;
   font-size: var(--footer-copy-size);
+  line-height: 1;
 }
 
 .footer__social {
   display: flex;
-  gap: var(--space-3);
+  gap: var(--footer-social-gap);
 }
 
 .footer__social-link {
@@ -118,18 +168,54 @@
   border-radius: var(--radius-circle);
   display: grid;
   place-items: center;
-  border: var(--border-width) solid currentColor;
-  color: var(--color-text-footer-bar);
+  background: var(--color-text-on-image);
+  /* white circle */
+  color: var(--footer-social-icon);
+  /* black icon */
   transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .footer__social-link:hover {
   background: var(--color-accent);
-  border-color: var(--color-accent);
   color: var(--color-on-accent);
 }
 
 .footer__social-link svg {
-  width: 18px;
-  height: 18px;
+  width: 20.13px;
+  height: 20.13px;
+}
+
+/* icon frame 20.13 */
+
+/* ---------- responsive (project-designed, not in Figma) ---------- */
+@media (max-width: 1024px) {
+  .footer__top {
+    height: auto;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    padding: var(--space-8) var(--space-6);
+    row-gap: var(--space-6);
+  }
+
+  .footer__logo {
+    grid-column: 1 / -1;
+    align-self: start;
+  }
+
+  .footer__col {
+    padding-top: 0;
+  }
+
+  .footer__bar {
+    height: auto;
+  }
+
+  .footer__bar-inner {
+    padding: var(--space-5) var(--space-6);
+    flex-direction: column;
+    gap: var(--space-4);
+    text-align: center;
+  }
 }
