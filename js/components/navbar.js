@@ -18,8 +18,8 @@
   const APP_LINKS = [
     { key: 'home', label: 'Home', path: 'index.html' },
     { key: 'products', label: 'Products', path: 'pages/products.html' },
-    { key: 'about', label: 'About us', path: 'about.html' },
-    { key: 'contact', label: 'Contact us', path: 'about.html#contact' }
+    { key: 'about', label: 'About us', path: 'pages/about.html' },
+    { key: 'contact', label: 'Contact us', path: 'pages/about.html#contact-box' }
   ];
 
   const CART_PAGE_PATH = 'pages/cart.html';
