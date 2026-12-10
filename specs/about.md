@@ -1,0 +1,21 @@
+# Section: About Us
+
+- **Owner:** M3
+- **Frame y-range (approx. from plan):** ~870px - ~1175px
+- **Theme:** Light + Dark
+- **Top spacing (above section):** 124px
+- **Horizontal layout & spacing (on 1280px frame):**
+  - Left padding (before badge): 83px
+  - Badge (`35 years of experience`): 194 × 143.7 px (open-corner frame)
+  - Gap between badge and heading block: 56px
+  - Heading block (`About Us` + main serif title): 288 × 171 px
+  - Gap between heading block and paragraph: 56px
+  - Paragraph block: 519 × 220 px
+  - Right padding (after paragraph): 84px
+- **Colors & Typography tokens:**
+  - Uses shared tokens from `css/variables.css` (`--color-background`, `--color-text-primary`, `--color-text-body`, `--color-text-secondary`, `--color-accent`, `--color-accent-icon`, `--font-heading`, `--font-body`, `--font-label`, `--font-badge`).
+- **Hidden / Excluded layers note:**
+  - Overlapping faint text/icons (`Spa`, `Shuttle`, `Dining` group ~1139 × 137 px in Light view) are excluded as hidden/extra layers per project plan.
+- **Text we replaced (Hotel -> Electronics):**
+  - Badge number/label: `35 years of experience` -> `10 years of experience` (adapt to store info)
+  - Heading & paragraph: `Who We Are: Crafting Memorable Stays...` -> `Crafted Tech, Built For Daily Life` + electronics store description.

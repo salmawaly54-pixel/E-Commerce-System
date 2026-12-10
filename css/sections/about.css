@@ -1,0 +1,118 @@
+.about {
+  padding-top: var(--space-20);
+  padding-bottom: var(--space-20);
+  background-color: var(--color-background);
+  color: var(--color-text-body);
+}
+
+.about__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-10);
+}
+
+.about__badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-5);
+  color: var(--color-text-primary);
+  flex-shrink: 0;
+}
+
+.about__badge::before,
+.about__badge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--space-3);
+  border-color: var(--color-accent-icon);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.about__badge::before {
+  top: 0;
+  border-width: var(--border-width) var(--border-width) 0 var(--border-width);
+}
+
+.about__badge::after {
+  bottom: 0;
+  border-width: 0 var(--border-width) var(--border-width) var(--border-width);
+}
+
+.about__badge-number {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-h1);
+  color: var(--color-text-primary);
+}
+
+.about__badge-text {
+  font-family: var(--font-badge);
+  font-size: var(--font-size-badge);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-caption);
+  color: var(--color-text-secondary);
+}
+
+.about__heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: var(--space-20);
+  min-width: calc(var(--space-20) * 3.5);
+}
+
+.about__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-h2);
+  letter-spacing: var(--letter-spacing-title);
+  color: var(--color-text-primary);
+}
+
+.about__content {
+  max-width: calc(var(--space-20) * 6.5);
+}
+
+.about__description {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  color: var(--color-text-body);
+}
+
+@media (max-width: 1024px) {
+  .about__inner {
+    flex-wrap: wrap;
+  }
+
+  .about__content {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .about {
+    padding-top: var(--space-13);
+    padding-bottom: var(--space-13);
+  }
+
+  .about__inner {
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .about__heading-group {
+    min-width: 0;
+    max-width: 100%;
+  }
+} 
