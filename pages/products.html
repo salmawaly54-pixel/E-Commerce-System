@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Products | Electronics Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/pages/listing.css">
+    <script src="../js/theme.js"></script>
+</head>
+<body>
+    <header data-navbar data-variant="app" data-base-path="../" data-current="products"></header>
+
+    <main class="listing">
+        <div class="listing__top">
+            <h1 class="listing__title">All Products</h1>
+            <input id="listing-search" class="listing__search" type="search" placeholder="Search products or brands" aria-label="Search products">
+            <select id="listing-sort" class="listing__sort" aria-label="Sort products">
+                <option value="newest">Newest</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="rating">Top rated</option>
+            </select>
+        </div>
+
+        <div class="listing__body">
+            <aside class="listing__sidebar">
+                <section class="listing__filter">
+                    <h2 class="listing__filter-title">Category</h2>
+                    <div id="filter-categories"></div>
+                </section>
+                <section class="listing__filter">
+                    <h2 class="listing__filter-title">Brand</h2>
+                    <div id="filter-brands"></div>
+                </section>
+                <section class="listing__filter">
+                    <h2 class="listing__filter-title">Max price: <span id="price-label"></span></h2>
+                    <input id="filter-price" type="range" min="0" max="0" step="10">
+                </section>
+                <section class="listing__filter">
+                    <h2 class="listing__filter-title">Rating</h2>
+                    <select id="filter-rating" aria-label="Minimum rating">
+                        <option value="0">All ratings</option>
+                        <option value="4.5">4.5 and up</option>
+                        <option value="4">4.0 and up</option>
+                        <option value="3">3.0 and up</option>
+                    </select>
+                </section>
+                <button id="filter-reset" class="btn btn--primary listing__reset" type="button">Clear filters</button>
+            </aside>
+
+            <section class="listing__results">
+                <p id="results-count" class="listing__count" aria-live="polite"></p>
+                <div id="product-grid" class="listing__grid"></div>
+                <div id="no-results" class="listing__empty" hidden>
+                    <h2>No products found</h2>
+                    <p>Try a different search or clear some filters.</p>
+                    <button id="empty-reset" class="btn btn--primary" type="button">Clear filters</button>
+                </div>
+                <button id="load-more" class="btn btn--primary listing__more" type="button" hidden>Load more</button>
+            </section>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+        <script src="../js/cart.js"></script>
+    <script src="../js/components/navbar.js"></script>
+    <script src="../js/components/footer.js"></script>
+    <script src="../js/data/products.js"></script>
+    <script src="../js/pages/listing.js"></script>
+</body>
+</html>
