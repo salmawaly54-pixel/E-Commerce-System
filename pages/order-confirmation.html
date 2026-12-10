@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order confirmation | TechNest</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display+SC&family=Playfair+Display:wght@700&family=Raleway:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/pages/order-confirmation.css" />
+
+  <script src="../js/theme.js"></script>
+</head>
+
+<body>
+  <header data-navbar data-variant="app" data-base-path="../" data-logo-text="TechNest"></header>
+
+  <main class="order" id="main">
+    <div class="container order__inner">
+
+      <p class="order__loading" id="order-loading">Loading your order&hellip;</p>
+      <noscript><p class="order__loading">Turn on JavaScript to see your order details.</p></noscript>
+
+      <p class="order__notice" id="order-demo" hidden>
+        This is a sample order for previewing the page. Real orders appear here after checkout.
+      </p>
+
+      <!-- Empty state: no order found -->
+      <section class="order__empty" id="order-empty" aria-labelledby="order-empty-title" hidden>
+        <h1 class="order__title" id="order-empty-title">No order to show</h1>
+        <p class="order__lead">We couldn&rsquo;t find a recent order in this browser. Orders appear here right after you check out.</p>
+        <div class="order__actions">
+          <a class="btn btn--primary" href="products.html">Browse products</a>
+          <a class="btn btn--secondary" href="cart.html">Go to cart</a>
+        </div>
+      </section>
+
+      <!-- Confirmation -->
+      <div id="order-content" hidden>
+        <header class="order__header">
+          <span class="order__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          <h1 class="order__title" id="order-title" tabindex="-1">Order placed</h1>
+          <p class="order__lead" id="order-lead"></p>
+
+          <dl class="order__meta">
+            <div class="order__meta-item">
+              <dt>Order number</dt>
+              <dd id="order-number"></dd>
+            </div>
+            <div class="order__meta-item">
+              <dt>Placed on</dt>
+              <dd id="order-date"></dd>
+            </div>
+            <div class="order__meta-item">
+              <dt>Order total</dt>
+              <dd id="order-total-meta"></dd>
+            </div>
+          </dl>
+        </header>
+
+        <div class="order__grid">
+          <div class="order__details">
+            <section class="order__block" aria-labelledby="order-delivery-title">
+              <h2 class="order__heading" id="order-delivery-title">Delivery</h2>
+              <ol class="order-steps" id="order-steps"></ol>
+            </section>
+
+            <section class="order__block" aria-labelledby="order-shipping-title">
+              <h2 class="order__heading" id="order-shipping-title">Shipping to</h2>
+              <address class="order__address" id="order-address"></address>
+            </section>
+
+            <section class="order__block" aria-labelledby="order-payment-title">
+              <h2 class="order__heading" id="order-payment-title">Payment</h2>
+              <p class="order__text" id="order-payment"></p>
+            </section>
+          </div>
+
+          <section class="order__receipt" aria-labelledby="order-summary-title">
+            <h2 class="order__heading" id="order-summary-title">Order summary</h2>
+            <ul class="order-items" id="order-items"></ul>
+            <dl class="order-totals" id="order-totals"></dl>
+          </section>
+        </div>
+
+        <div class="order__actions">
+          <a class="btn btn--primary" href="products.html">Continue shopping</a>
+          <button class="btn btn--secondary" type="button" id="order-print">Print receipt</button>
+          <a class="btn btn--secondary" href="../index.html">Back to home</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../js/components/navbar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/data/products.js"></script>
+  <script src="../js/pages/order-confirmation.js"></script>
+</body>
+</html>
