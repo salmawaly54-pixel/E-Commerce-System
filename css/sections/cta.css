@@ -1,0 +1,89 @@
+/* cta.css (M7) - colors/fonts come from css/variables.css (M1).
+   FIGMA-VERIFIED (Dark Theme > Rectangle 15): box 1056 x 222, Top 4446, Left 112, radius 10, fill white 10% (Dark) / #1D1D1D 10% (Light).
+   The footer starts at Top 4612, so it covers the last 56px of the box: only 166px are visible.
+   Values marked ESTIMATE were measured from a screenshot: replace them from the Figma Properties panel (see specs/cta.md). */
+.cta {
+  --cta-box-width: 1056px;
+  --cta-box-height: 222px;
+  --cta-overlap: 56px;
+  /* 4446 + 222 - 4612 */
+  --cta-text-left: 57px;
+  /* ESTIMATE: text Left inside the box */
+  --cta-text-width: 520px;
+  /* ESTIMATE: wraps after "stays" in Figma */
+  --cta-button-left: 664px;
+  /* ESTIMATE: button Left inside the box */
+  --cta-button-width: 350px;
+  /* Verified (specs/tokens.md) */
+  --cta-button-height: 42px;
+  /* Verified */
+  --cta-text-size: 15px;
+  /* ESTIMATE */
+  position: relative;
+  width: var(--cta-box-width);
+  height: var(--cta-box-height);
+  margin: 0 auto calc(-1 * var(--cta-overlap));
+  border-radius: var(--radius-md);
+  background: var(--color-surface-cta);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+/* content is centered in the VISIBLE part of the box (222 - 56 = 166px) */
+.cta__inner {
+  position: absolute;
+  inset: 0 0 var(--cta-overlap) 0;
+  display: flex;
+  align-items: center;
+}
+
+.cta__text {
+  margin: 0 0 0 var(--cta-text-left);
+  width: var(--cta-text-width);
+  font-size: var(--cta-text-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  /* 31.4px */
+}
+
+.cta__button {
+  position: absolute;
+  left: var(--cta-button-left);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--cta-button-width);
+  height: var(--cta-button-height);
+  padding: 0;
+  letter-spacing: 0;
+  /* CTA button has no letter spacing (tokens.md) */
+  text-decoration: none;
+}
+
+@media (max-width: 1024px) {
+  .cta {
+    width: auto;
+    height: auto;
+    margin: 0 var(--space-6);
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .cta__inner {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+
+  .cta__text {
+    margin: 0;
+    width: auto;
+  }
+
+  .cta__button {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: var(--cta-button-width);
+    display: inline-flex;
+  }
+}

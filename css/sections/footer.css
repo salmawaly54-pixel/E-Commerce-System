@@ -30,6 +30,9 @@
   /* Group 48: Left 1082.61 + 137.39 = 1220 -> 1280 - 1220 */
   --footer-social-icon: #000000;
   /* Figma vector color: ask M1 for a token */
+  position: relative;
+  z-index: 1;
+  /* the footer covers the last 56px of the CTA box */
   width: 100%;
   max-width: var(--container-width);
   margin: 0 auto;
