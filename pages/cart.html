@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart | TechNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Playfair+Display+SC&family=Playfair+Display:wght@700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/pages/cart.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+  <header data-navbar data-variant="app" data-base-path="../" data-logo-text="TechNest"></header>
+
+  <main class="container cart">
+    <h1 class="cart__title">Your cart</h1>
+
+    <div class="cart__empty" id="cart-empty" hidden>
+      <p>Your cart is empty.</p>
+      <a class="btn btn--primary" href="products.html">Browse products</a>
+    </div>
+
+    <div class="cart__layout" id="cart-layout" hidden>
+      <ul class="cart__list" id="cart-list"></ul>
+
+      <aside class="cart__summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order summary</h2>
+        <dl aria-live="polite">
+          <div class="cart__row"><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+          <div class="cart__row"><dt>Shipping</dt><dd id="shipping"></dd></div>
+          <div class="cart__row"><dt>Tax (14%)</dt><dd id="tax"></dd></div>
+          <div class="cart__row cart__row--total"><dt>Total</dt><dd id="total"></dd></div>
+        </dl>
+        <label class="label" for="code">Discount code</label>
+        <div class="cart__code">
+          <input class="input" id="code" type="text">
+          <button class="btn btn--secondary" id="apply" type="button">Apply</button>
+        </div>
+        <p id="code-message" role="status"></p>
+        <a class="btn btn--primary" href="checkout.html">Go to checkout</a>
+      </aside>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../js/data/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/components/navbar.js"></script>
+  <script src="../js/components/footer.js"></script>
+
+</body>
+</html>
