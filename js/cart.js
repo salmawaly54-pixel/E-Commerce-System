@@ -50,6 +50,7 @@
     if (window.Cart.has(id)) remove(id); else add(id, 1);
   };
   window.Cart.paint = function (button, id) {
+    if (button.disabled) return;
     var inCart = window.Cart.has(id);
     button.textContent = inCart ? 'Remove from cart' : 'Add to cart';
     button.style.backgroundColor = inCart ? 'var(--color-accent)' : ''; // #FFA600
