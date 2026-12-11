@@ -1,6 +1,11 @@
 .areas {
+  /* Figma: heading Top 3517, slider Top 3782 (545 tall), CTA Top 4446 */
+  --areas-pad-top: 7px;
+  --areas-text-to-slider: 113px;
+  --areas-frame-height: 545px;
+  --areas-pad-bottom: 119px;
   background: var(--color-background);
-  padding: var(--space-16) 0 var(--space-12);
+  padding: var(--areas-pad-top) 0 var(--areas-pad-bottom);
   font-family: var(--font-body);
   color: var(--color-text-primary);
   overflow-x: hidden;
@@ -10,7 +15,7 @@
 .areas__inner {
   width: 100%;
   max-width: var(--container-width);
-  margin: 0 auto var(--space-10);
+  margin: 0 auto var(--areas-text-to-slider);
   padding: 0 var(--space-20);
   box-sizing: border-box;
   text-align: left;
@@ -65,7 +70,7 @@
 .areas__frame {
   position: relative;
   width: 100%;
-  height: 550px;
+  height: var(--areas-frame-height);
   overflow: hidden;
 }
 
