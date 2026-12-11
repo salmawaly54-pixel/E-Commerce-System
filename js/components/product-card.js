@@ -56,17 +56,19 @@
 
     const addBtn = card.querySelector('.product-card__btn');
     if (addBtn) {
+      let seen = false;
+      const refresh = () => {
+        if (card.isConnected) seen = true;
+        else if (seen) { document.removeEventListener('cart:updated', refresh); return; }
+        if (window.Cart && Cart.paint) Cart.paint(addBtn, product.id);
+      };
       addBtn.addEventListener('click', () => {
-        if (window.Cart && typeof window.Cart.add === 'function') {
-          window.Cart.add(product.id, 1);
-        } else {
-          document.dispatchEvent(
-            new CustomEvent('product-card:add-to-cart', {
-              detail: { productId: product.id, qty: 1, product },
-            })
-          );
-        }
+        if (window.Cart && Cart.toggle) Cart.toggle(product.id);
+        else if (window.Cart && Cart.add) Cart.add(product.id, 1);
+        else document.dispatchEvent(new CustomEvent('product-card:add-to-cart', { detail: { productId: product.id, qty: 1, product } }));
       });
+      document.addEventListener('cart:updated', refresh);
+      refresh();
     }
 
     return card;

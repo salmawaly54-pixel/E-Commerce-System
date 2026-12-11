@@ -76,7 +76,12 @@
         var qv = document.getElementById("qv");
         document.getElementById("pl").onclick = function() { if (qty < Math.max(p.stock, 1)) qv.textContent = ++qty };
         document.getElementById("mn").onclick = function() { if (qty > 1) qv.textContent = --qty };
-        document.getElementById("add").onclick = function() {
+        var addBtn = document.getElementById("add");
+        function paint() { if (!out && window.Cart) Cart.paint(addBtn, p.id); }
+        document.addEventListener("cart:updated", paint);
+        paint();
+        addBtn.onclick = function() {
+            if (window.Cart && Cart.has(p.id)) { Cart.remove(p.id); return; }
             if (window.Cart && Cart.add) Cart.add(p.id, qty);
             var t = document.createElement("div"); t.className = "pd__toast"; t.setAttribute("role", "status"); t.textContent = qty + " × " + p.name + " added to cart"; document.body.appendChild(t); setTimeout(function() { t.remove() }, 2000);
         };
