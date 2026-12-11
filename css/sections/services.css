@@ -4,6 +4,7 @@
   width: 100%;
   padding-block: var(--space-20);
   padding-inline: 0;
+  min-height: 770px;
   background-color: var(--color-background);
   color: var(--color-text-primary);
   transition: background-color var(--transition-theme), color var(--transition-theme);
