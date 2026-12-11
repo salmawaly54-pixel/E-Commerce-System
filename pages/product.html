@@ -1,25 +1,23 @@
-     <!DOCTYPE html>
-     <html lang="en" data-theme="light">
-     <head>
-     <meta charset="UTF-8">
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <title>Product details | Electra</title>
-     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-     <link rel="stylesheet" href="../css/variables.css">
-     <link rel="stylesheet" href="../css/base.css">
-     <link rel="stylesheet" href="../css/pages/product.css">
-     <script src="../js/theme.js"></script>
-     </head>
-     <body>
-     <header data-navbar data-variant="app" data-base-path="../" data-current="products"></header>
-     <main class="pd" id="pd"><p class="pd__state">Loading…</p></main>
-     <section class="pd-related" id="related"><!-- M3 product cards go here --></section>
-     <div id="footer"></div><!-- M7 footer mounts here -->
-     <script src="../js/components/navbar.js"></script>
-     <!-- After M3, M9 and M10 merge, add these BEFORE product.js (and <link rel="stylesheet" href="../css/components.css"> in the head):
-          <script src="../js/data/products.js"></script>
-          <script src="../js/cart.js"></script>
-          <script src="../js/components/product-card.js"></script> -->
-     <script src="../js/product.js"></script>
-     </body>
-     </html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product details | Electra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages/product.css">
+    <script src="../js/theme.js"></script>
+</head>
+<body>
+    <header data-navbar data-variant="app" data-base-path="../" data-current="products"></header>
+    <main class="pd" id="pd"><p class="pd__state">Loading…</p></main>
+    <section class="pd-related" id="related"><!-- M3 product cards go here --></section>
+    <div id="footer"></div><!-- M7 footer mounts here -->
+    <script src="../js/components/navbar.js"></script>
+    <script src="../js/data/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/components/product-card.js"></script>
+    <script src="../js/product.js"></script>
+</body>
+</html>

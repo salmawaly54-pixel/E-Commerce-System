@@ -18,7 +18,7 @@
   var LIST=Array.isArray(window.PRODUCTS)&&window.PRODUCTS.length?window.PRODUCTS:[MOCK].concat(MORE);
   function normalize(p){
     var q=Object.assign({},p);
-    q.images=(p.images&&p.images.length)?p.images:(p.image?[p.image]:[img("No image",0)]);
+    q.images=(p.images&&p.images.length)?p.images:(p.image?[p.image.indexOf("assets/")===0?"../"+p.image:p.image]:[img("No image",0)]);
     q.stock=typeof p.stock==="number"?p.stock:10;
     q.rating=p.rating||0;
     q.description=p.description||"";
@@ -40,9 +40,9 @@
     box.innerHTML='<h2 class="pd-related__title">You may also like</h2><div class="pd-related__grid" id="relGrid"></div>';
     var grid=document.getElementById("relGrid");
     rel.forEach(function(x){
-      if(window.ProductCard&&ProductCard.create){grid.appendChild(ProductCard.create(x,{productPageBase:"product.html"}));return}
+      if(window.ProductCard&&ProductCard.create){var q2=Object.assign({},x);if(q2.image&&q2.image.indexOf("assets/")===0)q2.image="../"+q2.image;grid.appendChild(ProductCard.create(q2,{productPageBase:"product.html"}));return}
       var a=document.createElement("a");a.className="pd-related__item";a.href="product.html?id="+encodeURIComponent(x.id);
-      a.innerHTML='<img src="'+(x.image||"")+'" alt=""><span>'+esc(x.name)+'</span><b>$'+x.price+'</b>';grid.appendChild(a);
+      a.innerHTML='<img src="'+(x.image&&x.image.indexOf("assets/")===0?"../"+x.image:(x.image||""))+'" alt=""><span>'+esc(x.name)+'</span><b>$'+x.price+'</b>';grid.appendChild(a);
     });
   }
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
