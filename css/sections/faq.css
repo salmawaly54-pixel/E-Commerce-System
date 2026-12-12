@@ -2,20 +2,30 @@
   --faq-q-size:15px;      /* Figma: question Manrope Medium 15 / 31.4 */
   --faq-q-line:31.4px;
   --faq-row-h:52px;       /* Figma: row height 52, pitch 72 => gap 20 */
-  display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);align-items:start;
+  /* Figma: image 471x438 at Left 70 / Top 2491; text column 622 wide at Left 588 */
+  --faq-pad-top:139px;
+  --faq-pad-bottom:50.4px;
+  --faq-pad-inline:70px;
+  --faq-media-w:471px;
+  --faq-media-h:438px;
+  --faq-col-w:622px;
+  --faq-col-gap:47px;
+  --faq-arrow-size:23px;   /* Figma: chevron frame 23x23, centre 45px from the item's right edge */
+  --faq-arrow-gap:33.5px;
+  display:grid;grid-template-columns:var(--faq-media-w) var(--faq-col-w);column-gap:var(--faq-col-gap);align-items:start;
   max-width:var(--container-width);margin:0 auto;
-  padding:var(--space-10) var(--container-padding-inline);
+  padding:var(--faq-pad-top) var(--faq-pad-inline) var(--faq-pad-bottom);
   background:var(--color-background);color:var(--color-text-primary);font-family:var(--font-body)}
-.faq__media{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius-none)}
-.faq__label{display:block;color:var(--color-accent);font-family:var(--font-label);font-size:var(--font-size-label);line-height:var(--line-height-label);letter-spacing:var(--letter-spacing-label);text-transform:uppercase}
-.faq__title{font-family:var(--font-heading);font-size:var(--font-size-h2);line-height:var(--line-height-h2);letter-spacing:var(--letter-spacing-title);font-weight:var(--font-weight-bold);margin:var(--space-2) 0 var(--space-6)}
+.faq__media{width:var(--faq-media-w);height:var(--faq-media-h);object-fit:cover;border-radius:var(--radius-none)}
+.faq__label{display:block;color:var(--color-accent);font-family:var(--font-label);font-size:var(--font-size-label);line-height:var(--line-height-label);letter-spacing:var(--letter-spacing-label);text-transform:uppercase;margin-left:2px}
+.faq__title{font-family:var(--font-heading);font-size:var(--font-size-h2);line-height:31.37px;letter-spacing:var(--letter-spacing-title);font-weight:var(--font-weight-bold);margin:18px 0 24.63px 2px}
 .faq__list{display:flex;flex-direction:column;gap:var(--space-5)}
 .faq__item{background:var(--color-surface-subtle);border-radius:var(--radius-none)}
-.faq__question{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);width:100%;min-height:var(--faq-row-h);padding:0 var(--space-6);cursor:pointer;font-weight:var(--font-weight-medium);font-size:var(--faq-q-size);line-height:var(--faq-q-line)}
+.faq__question{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);width:100%;min-height:var(--faq-row-h);padding:0 var(--faq-arrow-gap) 0 var(--space-6);cursor:pointer;font-weight:var(--font-weight-medium);font-size:var(--faq-q-size);line-height:var(--faq-q-line)}
 .faq__question:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
-.faq__arrow{width:20px;height:20px;flex:none;transition:transform .2s}
-.faq__item--open .faq__arrow{transform:rotate(180deg)}
-.faq__answer{padding:0 var(--space-6) var(--space-5);color:var(--color-text-secondary);font-size:var(--font-size-body-sm);line-height:var(--line-height-body-sm)}
+.faq__arrow{width:var(--faq-arrow-size);height:var(--faq-arrow-size);flex:none;transition:transform .2s}
+.faq__item--open .faq__arrow{transform:rotate(-90deg)} /* Figma: the open item shows a right-pointing chevron */
+.faq__answer{margin-top:-1px;padding:0 40px 22px var(--space-6);color:var(--color-text-secondary);font-size:var(--font-size-body-sm);line-height:var(--line-height-body-sm)}
 .faq__answer[hidden]{display:none}
 @media(max-width:860px){.faq{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.faq__arrow{transition:none}}
