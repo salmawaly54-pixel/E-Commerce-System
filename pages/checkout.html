@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | TechNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Playfair+Display+SC&family=Playfair+Display:wght@700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/pages/checkout.css">
+  <script src="../js/theme.js"></script>
+</head>
+<body>
+  <header data-navbar data-variant="app" data-base-path="../" data-logo-text="TechNest"></header>
+
+  <main class="container checkout">
+    <h1 class="checkout__title">Checkout</h1>
+
+    <div class="checkout__message" id="checkout-empty" hidden>
+      <p>Your cart is empty, so there is nothing to check out.</p>
+      <a class="btn btn--primary" href="products.html">Browse products</a>
+    </div>
+
+    <div class="checkout__message" id="checkout-done" hidden>
+      <h2>Thank you for your order!</h2>
+      <p id="done-text" role="status"></p>
+      <a class="btn btn--primary" href="products.html">Continue shopping</a>
+    </div>
+
+    <div class="checkout__layout" id="checkout-layout" hidden>
+      <form class="checkout__form" id="checkout-form" novalidate>
+        <fieldset class="checkout__section">
+          <legend>Shipping details</legend>
+          <div class="checkout__grid">
+            <div class="checkout__field checkout__field--wide">
+              <label class="label" for="name">Full name</label>
+              <input class="input" id="name" type="text" autocomplete="name" aria-describedby="name-error">
+              <p class="checkout__error" id="name-error"></p>
+            </div>
+            <div class="checkout__field">
+              <label class="label" for="email">Email</label>
+              <input class="input" id="email" type="email" autocomplete="email" aria-describedby="email-error">
+              <p class="checkout__error" id="email-error"></p>
+            </div>
+            <div class="checkout__field">
+              <label class="label" for="phone">Phone</label>
+              <input class="input" id="phone" type="tel" autocomplete="tel" aria-describedby="phone-error">
+              <p class="checkout__error" id="phone-error"></p>
+            </div>
+            <div class="checkout__field checkout__field--wide">
+              <label class="label" for="address">Street address</label>
+              <input class="input" id="address" type="text" autocomplete="street-address" aria-describedby="address-error">
+              <p class="checkout__error" id="address-error"></p>
+            </div>
+            <div class="checkout__field">
+              <label class="label" for="city">City</label>
+              <input class="input" id="city" type="text" autocomplete="address-level2" aria-describedby="city-error">
+              <p class="checkout__error" id="city-error"></p>
+            </div>
+            <div class="checkout__field">
+              <label class="label" for="postal">Postal code (optional)</label>
+              <input class="input" id="postal" type="text" autocomplete="postal-code" aria-describedby="postal-error">
+              <p class="checkout__error" id="postal-error"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="checkout__section">
+          <legend>Payment method</legend>
+          <label class="checkout__option"><input type="radio" name="payment" value="card" checked> Credit / debit card</label>
+          <label class="checkout__option"><input type="radio" name="payment" value="cod"> Cash on delivery</label>
+          <div class="checkout__grid" id="card-fields">
+            <div class="checkout__field checkout__field--wide">
+              <label class="label" for="cardNumber">Card number</label>
+              <input class="input" id="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" aria-describedby="cardNumber-error">
+              <p class="checkout__error" id="cardNumber-error"></p>
+            </div>
+            <div class="checkout__field">
+              <label class="label" for="expiry">Expiry (MM/YY)</label>
+              <input class="input" id="expiry" type="text" autocomplete="cc-exp" aria-describedby="expiry-error">
+              <p class="checkout__error" id="expiry-error"></p>
+            </div>
+            <div class="checkout__field">
+              <label class="label" for="cvc">CVC</label>
+              <input class="input" id="cvc" type="text" inputmode="numeric" autocomplete="cc-csc" aria-describedby="cvc-error">
+              <p class="checkout__error" id="cvc-error"></p>
+            </div>
+          </div>
+          <p class="checkout__note">Demo only: card details are checked but never saved or sent anywhere.</p>
+        </fieldset>
+      </form>
+
+      <aside class="checkout__summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order summary</h2>
+        <ul class="checkout__items" id="summary-items"></ul>
+        <dl>
+          <div class="checkout__row"><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+          <div class="checkout__row"><dt>Shipping</dt><dd id="shipping"></dd></div>
+          <div class="checkout__row"><dt>Tax (14%)</dt><dd id="tax"></dd></div>
+          <div class="checkout__row checkout__row--total"><dt>Total</dt><dd id="total"></dd></div>
+        </dl>
+        <button class="btn btn--primary" type="submit" form="checkout-form">Pay Now</button>
+        <a class="btn btn--secondary" href="cart.html">Back to cart</a>
+      </aside>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../js/data/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/components/navbar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/pages/checkout.js"></script>
+</body>
+</html>

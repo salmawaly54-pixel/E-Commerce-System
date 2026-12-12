@@ -1,0 +1,28 @@
+.checkout { padding-block: var(--space-10) var(--space-20); }
+.checkout__title { margin-bottom: var(--space-8); }
+.checkout__message { display: grid; justify-items: start; gap: var(--space-4); }
+.checkout__layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-10); align-items: start; }
+
+.checkout__form { display: grid; gap: var(--space-8); }
+.checkout__section { display: grid; gap: var(--space-4); margin: 0; padding: 0; border: 0; }
+.checkout__section legend { margin-bottom: var(--space-4); padding: 0; color: var(--color-text-primary); font-family: var(--font-heading); font-size: var(--font-size-h4); font-weight: var(--font-weight-bold); }
+.checkout__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.checkout__grid[hidden] { display: none; }
+.checkout__field--wide { grid-column: 1 / -1; }
+.checkout__error { min-height: var(--space-5); margin-top: var(--space-1); color: var(--color-danger); font-size: var(--font-size-body-sm); line-height: var(--line-height-body-sm); }
+.checkout__option { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: var(--border-width) solid var(--input-border); cursor: pointer; }
+.checkout__note { color: var(--color-text-secondary); font-size: var(--font-size-body-sm); line-height: var(--line-height-body-sm); }
+
+.checkout__summary { display: grid; gap: var(--space-4); padding: var(--space-6); background: var(--color-surface-subtle); border-radius: var(--radius-md); }
+.checkout__summary dl, .checkout__summary dd { margin: 0; }
+.checkout__items { display: grid; gap: var(--space-2); }
+.checkout__items li { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--font-size-body-sm); line-height: var(--line-height-body-sm); }
+.checkout__row { display: flex; justify-content: space-between; padding-block: var(--space-2); }
+.checkout__row--total { border-top: var(--border-line); font-weight: var(--font-weight-bold); font-size: var(--font-size-h4); }
+
+@media (max-width: 900px) {
+  .checkout__layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .checkout__grid { grid-template-columns: minmax(0, 1fr); }
+}
